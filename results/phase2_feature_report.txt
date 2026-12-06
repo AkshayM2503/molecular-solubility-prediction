@@ -1,0 +1,14 @@
+{
+    "input_rows": 1128,
+    "processed_molecules": 1128,
+    "skipped_rows": 0,
+    "descriptor_features": 13,
+    "fingerprint_bits": 2048,
+    "graph_count": 1128,
+    "total_nodes": 14991,
+    "total_directed_edges": 30856,
+    "atom_feature_dimensions": 28,
+    "bond_feature_dimensions": 7,
+    "ESOL_prediction_used_as_feature": false,
+    "duplicate_molecules_removed": 0
+}

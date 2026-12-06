@@ -1,0 +1,16 @@
+{
+    "requested_samples": 500,
+    "valid_samples": 500,
+    "validity_rate": 1.0,
+    "connected_valid_samples": 500,
+    "connected_rate_among_valid": 1.0,
+    "unique_valid_molecules": 286,
+    "uniqueness_rate_among_valid": 0.572,
+    "unique_connected_molecules": 286,
+    "novel_unique_connected_vs_train": 277,
+    "novelty_rate_vs_train_among_unique_connected": 0.9685314685314685,
+    "novel_unique_connected_vs_validation": 285,
+    "novel_unique_connected_vs_test": 283,
+    "mean_atoms_valid": 13.428,
+    "median_atoms_valid": 12.0
+}

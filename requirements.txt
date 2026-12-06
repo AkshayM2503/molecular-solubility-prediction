@@ -1,0 +1,14 @@
+
+pandas>=2.2
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+scikit-learn>=1.5
+rdkit>=2024.3
+torch
+torchvision
+torchaudio
+torch-geometric
+streamlit>=1.40
+plotly>=5.24
+xgboost>=2.0

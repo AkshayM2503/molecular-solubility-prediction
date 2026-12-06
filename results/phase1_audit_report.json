@@ -1,0 +1,63 @@
+{
+  "input_file": "D:\\chemical-solubility-ml-phase1\\data\\raw\\delaney-processed.csv",
+  "rows": 1128,
+  "columns": 12,
+  "column_names": [
+    "Compound ID",
+    "ESOL predicted log solubility in mols per litre",
+    "Minimum Degree",
+    "Molecular Weight",
+    "Number of H-Bond Donors",
+    "Number of Rings",
+    "Number of Rotatable Bonds",
+    "Polar Surface Area",
+    "measured log solubility in mols per litre",
+    "smiles",
+    "canonical_smiles",
+    "smiles_valid"
+  ],
+  "missing_values_by_column": {
+    "Compound ID": 0,
+    "ESOL predicted log solubility in mols per litre": 0,
+    "Minimum Degree": 0,
+    "Molecular Weight": 0,
+    "Number of H-Bond Donors": 0,
+    "Number of Rings": 0,
+    "Number of Rotatable Bonds": 0,
+    "Polar Surface Area": 0,
+    "measured log solubility in mols per litre": 0,
+    "smiles": 0,
+    "canonical_smiles": 0,
+    "smiles_valid": 0
+  },
+  "exact_duplicate_rows": 0,
+  "duplicate_raw_smiles_rows_including_repeats": 10,
+  "invalid_smiles": 0,
+  "missing_or_non_numeric_target": 0,
+  "valid_rows_with_target": 1128,
+  "unique_canonical_structures": 1117,
+  "rows_in_excess_of_unique_canonical_structures": 11,
+  "rows_in_canonical_duplicate_groups": 22,
+  "target_column": "measured log solubility in mols per litre",
+  "target_statistics": {
+    "mean": -3.05010195035461,
+    "std": 2.096441210089345,
+    "min": -11.6,
+    "median": -2.86,
+    "max": 1.58
+  },
+  "classification_bins": {
+    "Very low": "LogS < -5",
+    "Low": "-5 <= LogS < -3",
+    "Moderate": "-3 <= LogS < -1",
+    "High": "LogS >= -1"
+  },
+  "classification_counts": {
+    "Very low": 180,
+    "Low": 363,
+    "Moderate": 400,
+    "High": 185
+  },
+  "rdkit_version": "2026.09.2",
+  "leakage_warning": "Do not use 'ESOL predicted log solubility in mols per litre' as an input feature when predicting 'measured log solubility in mols per litre'. It is an existing ESOL prediction and would make the benchmark unfair / potentially leaky."
+}

@@ -1,0 +1,14 @@
+{
+    "Model": "Dual-Head GNN",
+    "Task": "Regression + Classification",
+    "R2": 0.8443323969841003,
+    "MAE": 0.5985288023948669,
+    "RMSE": 0.7744393458815038,
+    "Accuracy": 0.7547169811320755,
+    "Macro_F1": 0.7350844372535141,
+    "Weighted_F1": 0.7489644487776584,
+    "Best_Validation_Loss": 0.8868064347541693,
+    "Training_Graphs": 837,
+    "Validation_Graphs": 132,
+    "Test_Graphs": 159
+}

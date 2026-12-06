@@ -1,0 +1,46 @@
+{
+  "phase": 6,
+  "purpose": "Inference-only evaluation of unique valid GAN-generated molecules using the trained Phase 4 dual-head GNN.",
+  "generated_csv": "results\\phase5_v2_unique_valid_molecules.csv",
+  "checkpoint": "models\\phase4_dual_head_gnn.pt",
+  "device": "cpu",
+  "input_rows": 286,
+  "evaluated_unique_valid_molecules": 286,
+  "skipped_or_invalid_rows": 0,
+  "class_names": [
+    "Very low",
+    "Low",
+    "Moderate",
+    "High"
+  ],
+  "class_prediction_counts": {
+    "Moderate": 147,
+    "Low": 93,
+    "Very low": 28,
+    "High": 18
+  },
+  "prediction_summary": {
+    "mean_predicted_logS": -2.9917141161598524,
+    "median_predicted_logS": -2.664069175720215,
+    "min_predicted_logS": -8.591797828674316,
+    "max_predicted_logS": -0.5593314170837402,
+    "mean_class_confidence": 0.7499130389073512,
+    "mean_molecular_weight": 261.01063986013986,
+    "mean_logP": 2.4105716783216793,
+    "mean_TPSA": 53.58290209790209,
+    "lipinski_zero_violations": 282,
+    "lipinski_one_or_fewer_violations": 286
+  },
+  "notes": [
+    "Generated molecules were used only for inference; the GNN was not retrained.",
+    "The classification head prediction is independent of the category derived from the regression output.",
+    "Lipinski and rotatable-bond indicators are heuristic screening flags, not proof of drug-likeness, safety, or efficacy.",
+    "Predictions are model estimates and require experimental validation."
+  ],
+  "invalid_rows": [],
+  "outputs": [
+    "results\\phase6_generated_molecule_predictions.csv",
+    "results\\phase6_generated_molecule_descriptors.csv",
+    "results\\phase6_evaluation_report.json"
+  ]
+}

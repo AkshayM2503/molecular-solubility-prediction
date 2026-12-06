@@ -1,0 +1,15 @@
+{
+    "total_molecules": 1128,
+    "feature_count": 2061,
+    "training_molecules": 969,
+    "testing_molecules": 159,
+    "unique_scaffolds": 584,
+    "scaffold_overlap": 0,
+    "classification_thresholds": {
+        "very_low": "LogS < -5",
+        "low": "-5 <= LogS < -3",
+        "moderate": "-3 <= LogS < -1",
+        "high": "LogS >= -1"
+    },
+    "esol_prediction_used_as_feature": false
+}
