@@ -363,6 +363,4 @@ http://localhost:8501
 
 
 
----
 
-*Developed as an end-to-end machine learning and computational chemistry portfolio project.*
