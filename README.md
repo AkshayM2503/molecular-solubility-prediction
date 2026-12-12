@@ -352,12 +352,15 @@ http://localhost:8501
 
 ## Author
 
-**Akshay Murali**
+### Akshay Murali
 
-M.Sc. Computer Science | RPTU Kaiserslautern-Landau
+**MSc Computer Science | Data Analytics & Engineering**
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Website-17365D?style=flat-square&logo=googlechrome&logoColor=white)](https://www.akshaymurali.tech/)
-[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/YOUR_GITHUB_USERNAME)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AkshayM2503)
+[![Portfolio](https://img.shields.io/badge/Portfolio-142B4A?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.akshaymurali.tech/)
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://molecular-solubility-prediction.streamlit.app/)
+
+
 
 ---
 
