@@ -1,321 +1,244 @@
+
 # Molecular Solubility Prediction & Generation
 
-A machine learning project for predicting molecular solubility, classifying compounds into solubility categories, and exploring newly generated molecular structures using graph-based deep learning and generative modelling.
+An end-to-end machine learning and deep learning framework for predicting aqueous molecular solubility, classifying solubility levels, and generating novel molecular structures using graph-based generative models.
 
-The project combines traditional machine learning, a dual-head Graph Neural Network (GNN), and a molecular Generative Adversarial Network (GAN). An interactive Streamlit application brings the dataset, model evaluation, generated molecules, and prediction workflow together.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![RDKit](https://img.shields.io/badge/RDKit-Cheminformatics-008080?style=flat-square)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Deployed-success?style=flat-square)
 
-## Project Overview
+[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-Launch_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://molecular-solubility-prediction.streamlit.app/)
 
-Molecular solubility is an important physicochemical property in drug discovery and chemical research. This project explores how molecular representations and machine learning models can be used to estimate aqueous solubility and investigate generated molecular structures.
+---
 
-The project uses the **Delaney ESOL dataset** and follows a six-phase workflow, progressing from dataset auditing and feature engineering to predictive modelling, molecular generation, and generated-molecule evaluation.
+## 1. Project Overview
 
-### Key Highlights
+Aqueous solubility is a fundamental molecular property influencing drug discovery, pharmaceutical development, and chemical formulation.
 
-- 1,128 molecules from the Delaney ESOL dataset.
-- Molecular descriptor and Morgan fingerprint feature engineering.
-- Graph-based molecular representations.
-- Random Forest and XGBoost baseline models.
-- Dual-head GNN for LogS regression and solubility classification.
-- Molecular graph GAN for generating candidate structures.
-- Evaluation of generated molecules using structural checks and GNN predictions.
-- Interactive Streamlit application for exploring results and predicting molecular properties.
+This project investigates the application of traditional machine learning, graph neural networks, and generative adversarial networks to molecular solubility prediction and molecular generation.
 
-## Technology Stack
+The framework integrates molecular data preprocessing, cheminformatics-based feature engineering, scaffold-aware model evaluation, molecular graph learning, and interactive visualization within a unified analytical pipeline.
 
-| Area | Technologies |
-|---|---|
+### Key Objectives
+
+- Predict aqueous molecular solubility (LogS).
+- Classify molecules into four solubility categories.
+- Compare traditional machine learning and graph-based deep learning architectures.
+- Generate novel molecular structures using a molecular GAN.
+- Evaluate generated molecules using physicochemical descriptors and predicted solubility.
+- Deliver an interactive, publicly deployed Streamlit dashboard.
+
+---
+
+## 2. Project Highlights
+
+| Metric | Result |
+| :--- | ---: |
+| Molecular structures analyzed | 1,128 |
+| Molecular descriptors | 13 |
+| Morgan fingerprint dimensions | 2,048 |
+| Graph node features | 28 |
+| Graph edge features | 7 |
+| Best regression R² | 0.9199 |
+| Best classification accuracy | 77.99% |
+| Valid generated molecules | 500 |
+| Unique valid generated molecules | 286 |
+| Molecular uniqueness | 57.2% |
+
+---
+
+## 3. Technology Stack
+
+| Category | Technologies |
+| :--- | :--- |
 | Programming | Python |
-| Data processing | Pandas, NumPy |
-| Machine learning | Scikit-learn, XGBoost |
-| Deep learning | PyTorch, PyTorch Geometric |
+| Data Processing | Pandas, NumPy |
 | Cheminformatics | RDKit |
-| Visualisation | Plotly |
-| Application | Streamlit |
-| Molecular representations | Molecular descriptors, Morgan fingerprints, graph features |
+| Machine Learning | Scikit-learn, XGBoost |
+| Deep Learning | PyTorch, PyTorch Geometric |
+| Generative Modeling | Generative Adversarial Networks |
+| Data Visualization | Matplotlib, Seaborn, Plotly |
+| Application Development | Streamlit |
+| Deployment | Streamlit Community Cloud |
+| Version Control | Git, GitHub |
 
-## Project Workflow
+---
 
-The project is organised into six phases.
+## 4. Dataset
 
-### Phase 1 — Dataset Audit
+The project uses the **Delaney ESOL dataset**, a benchmark dataset containing experimentally measured aqueous solubility values for 1,128 molecular compounds.
 
-- Load and inspect the Delaney ESOL dataset.
-- Examine missing values, duplicates, and molecular structures.
-- Audit SMILES representations and canonical molecular structures.
-- Prepare the audited dataset for subsequent modelling.
+| Attribute | Description |
+| :--- | :--- |
+| Dataset | Delaney ESOL |
+| Molecular representation | SMILES |
+| Target variable | Experimental aqueous solubility (LogS) |
+| Regression task | Continuous LogS prediction |
+| Classification task | Four solubility categories |
+| Evaluation strategy | Scaffold-aware data splitting |
 
-**Output:** Audited molecular dataset and dataset audit report.
+The dataset undergoes molecular validation, canonicalization, duplicate analysis, missing-value inspection, and exploratory statistical analysis.
+
+---
+
+## 5. End-to-End Architecture
+
+```mermaid
+flowchart TD
+    A[Delaney ESOL Dataset] --> B[Data Auditing and Preprocessing]
+    B --> C[Molecular Feature Engineering]
+    C --> D[Molecular Descriptors and Fingerprints]
+    C --> E[Molecular Graph Representation]
+    D --> F[Random Forest and XGBoost]
+    E --> G[Dual-Head Graph Neural Network]
+    E --> H[Molecular GAN]
+    F --> I[Model Performance Evaluation]
+    G --> I
+    H --> J[Generated Molecule Validation]
+    J --> K[Solubility Prediction]
+    G --> K
+    I --> L[Streamlit Dashboard]
+    K --> L
+```
+
+---
+
+## 6. Project Methodology
+
+### Phase 1 — Exploratory Data Analysis
+
+- Molecular dataset auditing and validation.
+- SMILES canonicalization and duplicate analysis.
+- Solubility distribution analysis.
+- Physicochemical property exploration.
+- Statistical correlation analysis.
 
 ### Phase 2 — Molecular Feature Engineering
 
-Three types of molecular representations are prepared:
+Three complementary molecular representations are constructed:
 
-- **Molecular descriptors:** 13 physicochemical descriptors.
-- **Morgan fingerprints:** 2,048-bit molecular fingerprints.
-- **Molecular graph features:** 28 node features and 7 edge features.
+| Representation | Dimensions | Purpose |
+| :--- | :--- | :--- |
+| Molecular descriptors | 13 | Physicochemical properties |
+| Morgan fingerprints | 2,048 | Structural information |
+| Graph node features | 28 | Atom-level representation |
+| Graph edge features | 7 | Bond-level representation |
 
-These representations support both conventional machine learning and graph-based deep learning.
+### Phase 3 — Baseline Machine Learning
 
-**Output:** Processed molecular features and graph representations.
+Random Forest and XGBoost models are developed for:
 
-### Phase 3 — Baseline Machine Learning Models
+- Molecular solubility regression.
+- Multiclass solubility classification.
+- Scaffold-aware model evaluation.
+- Comparative performance analysis.
 
-Random Forest and XGBoost models are trained for two tasks:
+### Phase 4 — Graph Neural Network
 
-1. **Regression:** Predict continuous LogS values.
-2. **Classification:** Assign molecules to project-defined solubility categories.
+A dual-head graph neural network learns directly from molecular graph representations.
 
-The baseline models provide a benchmark for evaluating the graph neural network.
+The architecture performs two prediction tasks:
 
-### Phase 4 — Dual-Head Graph Neural Network
+- Continuous LogS regression.
+- Multiclass solubility classification.
 
-A dual-head GNN is developed using molecular graph representations.
+This approach enables shared molecular representation learning across both prediction objectives.
 
-The architecture contains two prediction heads:
+### Phase 5 — Molecular Generation
 
-- **Regression head:** Estimates molecular LogS.
-- **Classification head:** Predicts the solubility category.
+A graph-based generative adversarial network is developed to generate molecular structures.
 
-Both tasks are learned through a shared graph-based representation.
+Generated molecules are evaluated for:
 
-### Phase 5 — Molecular GAN
-
-A molecular graph generative model is developed using a generator and a WGAN-GP critic.
-
-The model generates candidate molecular structures represented through atom and bond features.
-
-Generated structures are processed using RDKit for molecular validity checks, connectedness checks, and uniqueness analysis.
+- RDKit chemical validity.
+- Molecular connectedness.
+- Structural uniqueness.
+- Novelty relative to the GAN training dataset.
 
 ### Phase 6 — Generated Molecule Evaluation
 
-The generated molecules are evaluated using:
+Unique valid generated molecules undergo physicochemical descriptor calculation and GNN-based solubility prediction.
 
-- Structural validity.
-- Molecular connectedness.
-- Uniqueness.
-- Novelty relative to the GAN training split.
-- Molecular descriptor analysis.
-- GNN-predicted LogS values and solubility categories.
+The resulting molecular candidates are analyzed according to their predicted solubility categories and molecular properties.
 
-The trained GNN is used to estimate properties of the generated candidates.
+---
 
-## Model Performance
+## 7. Model Performance
 
-### Regression Results
+### Regression Performance
 
 | Model | R² | MAE | RMSE |
-|---|---:|---:|---:|
-| Random Forest | 0.897 | 0.436 | 0.629 |
-| XGBoost | **0.920** | **0.418** | **0.556** |
-| Dual-Head GNN | 0.844 | 0.599 | 0.774 |
+| :--- | ---: | ---: | ---: |
+| Random Forest | 0.8972 | 0.4364 | 0.6295 |
+| **XGBoost** | **0.9199** | **0.4180** | **0.5556** |
+| Dual-Head GNN | 0.8443 | 0.5985 | 0.7744 |
 
-### Classification Results
+### Classification Performance
 
 | Model | Accuracy | Macro F1 |
-|---|---:|---:|
-| Random Forest | 0.774 | 0.760 |
-| XGBoost | **0.780** | **0.769** |
-| Dual-Head GNN | 0.755 | 0.735 |
+| :--- | ---: | ---: |
+| Random Forest | 77.36% | 0.7598 |
+| **XGBoost** | **77.99%** | **0.7694** |
+| Dual-Head GNN | 75.47% | 0.7351 |
 
-The baseline XGBoost model achieved the strongest results among the evaluated models on both regression and classification tasks.
+XGBoost achieved the strongest predictive performance on the evaluated dataset. The dual-head GNN provides an alternative approach based on direct molecular graph representation learning.
 
-The GNN provides an alternative graph-based modelling approach and is also used to evaluate generated molecular structures.
+---
 
-*Metrics are reported from the project's saved test evaluations.*
+## 8. Molecular Generation Results
 
-## Molecular Generation Results
-
-The molecular GAN generated candidate structures that were subsequently filtered and evaluated.
-
-| Metric | Result |
-|---|---:|
+| Evaluation Metric | Result |
+| :--- | ---: |
 | Valid generated molecules | 500 |
 | Unique valid molecules | 286 |
-| Uniqueness rate | 57.2% |
+| Uniqueness | 57.2% |
+| Unique molecules evaluated | 286 |
 
-The unique valid molecules were further evaluated using the trained GNN.
+### Predicted Solubility Distribution
 
-### Generated Molecule Solubility Categories
+| Solubility Category | Molecules | Percentage |
+| :--- | ---: | ---: |
+| Very Low | 28 | 9.79% |
+| Low | 93 | 32.52% |
+| Moderate | 147 | 51.40% |
+| High | 18 | 6.29% |
+| **Total** | **286** | **100%** |
 
-| Predicted category | Molecules |
-|---|---:|
-| Very low | 28 |
-| Low | 93 |
-| Moderate | 147 |
-| High | 18 |
-| **Total evaluated** | **286** |
+The generated molecular candidates demonstrate a range of predicted solubility properties, with the largest proportion falling within the moderate solubility category.
 
-These categories are based on GNN predictions, not experimental measurements.
+---
 
-## Interactive Streamlit Application
+## 9. Interactive Dashboard
 
-The project includes an interactive application designed to explore the dataset, model performance, generated structures, and molecular predictions.
+The project includes a publicly deployed Streamlit application for exploring molecular properties, model performance, and generated molecular candidates.
 
-The application provides the following functionality:
+### Dashboard Features
 
-### Project Overview
-- Project summary and workflow.
-- Dataset and modelling highlights.
-- Key project results.
+- Exploratory molecular data analysis.
+- Interactive physicochemical property visualizations.
+- Regression and classification model comparisons.
+- Graph neural network performance analysis.
+- Molecular generation analysis.
+- Generated molecule evaluation.
+- SMILES-based molecular solubility prediction.
 
-### Model Evaluation
-- Regression and classification performance.
-- Comparison of baseline models and GNN.
-- Model evaluation metrics and visualisations.
+**Live Application:** [Launch Streamlit Dashboard](https://molecular-solubility-prediction.streamlit.app/)
 
-### Dataset Explorer
-- Explore molecular records.
-- Inspect molecular properties and solubility categories.
-- Examine dataset distributions.
+---
 
-### GAN Molecule Explorer
-- Explore generated molecular structures.
-- Inspect molecular validity and generation statistics.
-- Review predicted LogS values and solubility categories.
-
-### Live Prediction
-- Enter one or more molecular SMILES strings.
-- Validate molecular inputs.
-- Generate LogS regression predictions.
-- Predict solubility categories.
-- Inspect molecular descriptors and prediction outputs.
-
-### Methodology & Report
-- Review the six-phase project methodology.
-- Explore the model architecture and evaluation approach.
-- Download the project report.
-
-## Installation & Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd YOUR_REPOSITORY
-```
-
-Replace the repository URL with the actual GitHub repository URL.
-
-### 2. Create a virtual environment
-
-```bash
-python -m venv .venv
-```
-
-Activate it:
-
-**Windows**
-
-```bash
-.venv\Scripts\activate
-```
-
-**Linux / macOS**
-
-```bash
-source .venv/bin/activate
-```
-
-### 3. Install dependencies
-
-Install the core project dependencies:
-
-```bash
-pip install numpy pandas scikit-learn xgboost
-pip install streamlit plotly rdkit
-```
-
-Install PyTorch and PyTorch Geometric using the installation instructions appropriate for your Python and PyTorch environment.
-
-```bash
-pip install torch
-pip install torch-geometric
-```
-
-### 4. Prepare project files
-
-Ensure the required dataset, trained model checkpoint, processed data, and result files are available in their expected directories.
-
-The Streamlit application expects files such as:
-
-- `data/raw/delaney-processed.csv`
-- `data/processed/phase1_audited_dataset.csv`
-- `results/phase3_model_metrics.csv`
-- `results/phase4_gnn_metrics.json`
-- `results/phase5_v2_generation_report.json`
-- `models/phase4_dual_head_gnn.pt`
-
-Additional result files are used by the dataset explorer, model evaluation, GAN explorer, and prediction pages.
-
-### 5. Run the application
-
-```bash
-streamlit run app.py
-```
-
-The application will be available at the local address displayed in the terminal, typically:
+## 10. Repository Structure
 
 ```text
-http://localhost:8501
-```
-
-## Repository Structure
-
-The following is a logical overview of the project's main components. Actual filenames and folders may vary depending on the final repository organisation.
-
-molecular-solubility-ml/
-│
-├── app.py
+molecular-solubility-prediction/
 │
 ├── data/
-│   ├── raw/
-│   │   └── delaney-processed.csv
-│   │
-│   └── processed/
-│       ├── phase1_audited_dataset.csv
-│       ├── molecular_descriptors.csv
-│       ├── morgan_fingerprints.csv
-│       ├── graph_data.npz
-│       └── graph_metadata.csv
+│   ├── raw/                    # Original molecular dataset
+│   └── processed/              # Engineered molecular features
 │
-├── models/
-│   ├── dual_head_gnn.pt
-│   ├── random_forest_classifier.pkl
-│   ├── random_forest_regressor.pkl
-│   ├── xgboost_classifier.pkl
-│   └── xgboost_regressor.pkl
-│
-├── results/
-│   ├── figures/
-│   │   ├── molecular_weight_vs_logS.png
-│   │   ├── numeric_correlation_heatmap.png
-│   │   └── target_distribution.png
-│   │
-│   ├── phase1_audit_report.json
-│   ├── phase2_feature_report.txt
-│   │
-│   ├── phase3_model_metrics.csv
-│   ├── phase3_scaffold_split.csv
-│   ├── phase3_test_predictions.csv
-│   ├── phase3_training_report.json
-│   │
-│   ├── phase4_gnn_classification_report.txt
-│   ├── phase4_gnn_confusion_matrix.csv
-│   ├── phase4_gnn_metrics.csv
-│   ├── phase4_gnn_metrics.json
-│   ├── phase4_gnn_test_predictions.csv
-│   ├── phase4_training_history.csv
-│   │
-│   ├── phase5_v2_best_checkpoint_report.json
-│   ├── phase5_v2_generation_report.json
-│   ├── phase5_v2_generated_molecules.csv
-│   ├── phase5_v2_training_history.csv
-│   ├── phase5_v2_unique_valid_molecules.csv
-│   │
-│   ├── phase6_evaluation_report.json
-│   ├── phase6_generated_molecule_descriptors.csv
-│   └── phase6_generated_molecule_predictions.csv
+├── models/                     # Trained model checkpoints
 │
 ├── src/
 │   ├── __init__.py
@@ -328,40 +251,114 @@ molecular-solubility-ml/
 │   ├── gan_data_split_validation.py
 │   └── generated_molecule_evaluation.py
 │
+├── results/
+│   ├── figures/                # Exploratory visualizations
+│   ├── phase1_*                # Dataset audit
+│   ├── phase2_*                # Feature engineering
+│   ├── phase3_*                # Baseline model evaluation
+│   ├── phase4_*                # GNN evaluation
+│   ├── phase5_v2_*             # Molecular generation
+│   └── phase6_*                # Generated molecule evaluation
+│
 ├── archive/
-│   └── experiments/
-│       ├── molecular_gan_initial_experiment.py
-│       └── molecular_gan_experiment.py
+│   └── experiments/            # Previous GAN experiments
 │
-├── documentation/
-│
+├── documentation/              # Technical documentation
+├── app.py                      # Streamlit application
+├── requirements.txt            # Project dependencies
 ├── .gitignore
-├── README.md
-└── requirements.txt
+└── README.md
 ```
 
-## Important Limitations
+---
 
-- **Dataset size:** The ESOL dataset contains 1,128 molecules and has limited chemical diversity. Generalisation to substantially different chemical spaces is uncertain.
-- **Model predictions:** Predicted LogS values are estimates and should not be treated as experimentally measured values.
-- **Generated molecules:** GAN-generated structures do not have experimental solubility labels. Their LogS values and categories are inferred using the trained GNN.
-- **Molecular validity:** RDKit sanitisation and graph connectedness checks do not establish whether a molecule can be synthesised in a laboratory.
-- **Novelty:** Novelty is measured relative to the GAN training split used in this project.
-- **Experimental validation:** Predictions do not establish actual solubility, safety, biological activity, or experimental feasibility.
+## 11. Installation and Usage
 
-## Future Improvements
+### Clone the Repository
 
-Potential extensions include:
+```bash
+git clone https://github.com/YOUR_GITHUB_USERNAME/molecular-solubility-prediction.git
+cd molecular-solubility-prediction
+```
 
-- Evaluating additional molecular graph architectures.
-- Improving molecular generation validity and diversity.
-- Exploring larger and more chemically diverse datasets.
-- Comparing generated structures with experimentally measured properties.
-- Adding external validation datasets.
-- Investigating uncertainty estimation for molecular predictions.
+### Create a Virtual Environment
 
-## Project Objective
+```bash
+python -m venv .venv
+```
 
-This project demonstrates an end-to-end machine learning workflow for molecular property prediction and molecular generation, combining conventional machine learning, graph neural networks, generative modelling, cheminformatics, and interactive data exploration.
+Activate the environment on Windows:
 
-It aims to connect predictive modelling with molecular representation and generation while making the complete workflow accessible through an interactive application.
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Activate the environment on Linux or macOS:
+
+```bash
+source .venv/bin/activate
+```
+
+### Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Launch the Dashboard
+
+```bash
+streamlit run app.py
+```
+
+The application will be available locally at:
+
+http://localhost:8501
+
+---
+
+## 12. Key Findings
+
+- XGBoost achieved the highest regression and classification performance among the evaluated models.
+- Molecular descriptors and fingerprints provided effective representations for solubility prediction.
+- The dual-head GNN enabled simultaneous regression and classification using molecular graphs.
+- The molecular GAN produced 286 unique valid molecular structures.
+- Approximately 51.4% of the evaluated generated molecules were predicted to exhibit moderate solubility.
+- The deployed dashboard integrates predictive modeling, molecular generation results, and interactive analytics into a unified application.
+
+---
+
+## 13. Limitations
+
+- The ESOL dataset has limited molecular size and chemical diversity.
+- Generated molecule solubility values are model predictions rather than experimentally measured values.
+- RDKit chemical validity does not establish practical synthesizability, stability, or biological activity.
+- Molecular novelty is evaluated relative to the GAN training dataset.
+- Predictive performance may vary for molecules outside the training chemical domain.
+
+---
+
+## 14. References
+
+- Delaney, J. S. (2004). ESOL: Estimating Aqueous Solubility Directly from Molecular Structure. *Journal of Chemical Information and Computer Sciences*, 44(3), 1000–1005.
+- [RDKit Documentation](https://www.rdkit.org/docs/)
+- [PyTorch Documentation](https://pytorch.org/docs/)
+- [PyTorch Geometric Documentation](https://pytorch-geometric.readthedocs.io/)
+- [Scikit-learn Documentation](https://scikit-learn.org/)
+- [XGBoost Documentation](https://xgboost.readthedocs.io/)
+- [Streamlit Documentation](https://docs.streamlit.io/)
+
+---
+
+## Author
+
+**Akshay Murali**
+
+M.Sc. Computer Science | RPTU Kaiserslautern-Landau
+
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Website-17365D?style=flat-square&logo=googlechrome&logoColor=white)](https://www.akshaymurali.tech/)
+[![GitHub](https://img.shields.io/badge/GitHub-Profile-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/YOUR_GITHUB_USERNAME)
+
+---
+
+*Developed as an end-to-end machine learning and computational chemistry portfolio project.*
