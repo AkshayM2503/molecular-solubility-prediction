@@ -10,7 +10,8 @@ An end-to-end machine learning and deep learning framework for predicting aqueou
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Deployed-success?style=flat-square)
 
-[![Live Dashboard](https://img.shields.io/badge/Live_Dashboard-Launch_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://molecular-solubility-prediction.streamlit.app/)
+[![Live Dashboard](https://img.shields.io/badge/Launch_Live_Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://molecular-solubility-prediction.streamlit.app/)
+
 
 ---
 
